@@ -1,20 +1,22 @@
 import math
 
 PATTERN = "roygbv"
+PART_TWO = True
 
 def sort_path(path):
-    # This is a cheat. The answer is go to all $starting-color
+    # This is a cheat. Part 2 answer is go to all $starting-color
     # then in reverse order. I just created the new program string
-    # based on that.
-    LONG_PATTERN = "rvbgyo"
-    return "".join([ p*path.count(p) for p in LONG_PATTERN])
+    # based on that new pattern.  rybryb => rrbbyy, vrvbvg => rvvvbg
+    long_pattern = "rvbgyo"
+    return "".join([ p*path.count(p) for p in long_pattern])
 
 distance = 0
 program = None
 with open("input.txt") as f:
     program = f.read().splitlines().pop()
 
-program = sort_path(program)
+if PART_TWO:
+    program = sort_path(program)
 
 prev = 1
 # n is the # in the pattern

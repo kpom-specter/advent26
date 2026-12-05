@@ -40,15 +40,26 @@ buttons = [
     partial(octal)
 ]
 
-BUDGET = 3
 outcomes = {"s": 0}
-def walk_buttons(path="s"):
 
+unexplored_paths = ['s']
+
+def walk_buttons(path="s"):
     for i, button in enumerate(buttons):
         new_path = f'{path}{i}'
-        outcomes[new_path] = button(outcomes[path])
-        if len(new_path) <= BUDGET:
-            walk_buttons(new_path)
 
-walk_buttons()
+        # If we press the button, what would it be
+        button_press = button(outcomes[path])
+
+        # If it's a valid press
+        if button_press <= 9999:
+            # If we already have seen this and have it in outcomes, skip it
+            if button_press not in outcomes.values():
+                outcomes[new_path] = button_press
+                unexplored_paths.append(new_path)
+
+# I'm not entirely sure why this works and recursively didn't, but it's late.
+while unexplored_paths:
+    walk_buttons(unexplored_paths.pop())
+
 print(sum(set(outcomes.values())))
